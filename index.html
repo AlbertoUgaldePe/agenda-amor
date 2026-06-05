@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nuestra noche especial</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+
+<style>
+
+
+*{
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+
+body{
+
+margin:0;
+min-height:100vh;
+
+background:
+linear-gradient(135deg,#ffd6e5,#fff5f8,#ffc4d7);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+padding:20px;
+
+overflow:auto;
+
+}
+
+
+
+.decor{
+
+position:fixed;
+font-size:25px;
+opacity:.45;
+animation:float 7s infinite linear;
+
+}
+
+
+
+@keyframes float{
+
+from{
+transform:translateY(100vh);
+}
+
+to{
+transform:translateY(-20vh);
+}
+
+}
+
+
+
+
+.card{
+
+width:100%;
+max-width:430px;
+
+background:white;
+
+padding:28px;
+
+border-radius:35px;
+
+box-shadow:
+0 20px 50px #b8326550;
+
+animation:show .7s;
+
+}
+
+
+
+@keyframes show{
+
+from{
+opacity:0;
+transform:scale(.8);
+}
+
+to{
+opacity:1;
+transform:scale(1);
+}
+
+}
+
+
+
+h1{
+
+color:#b83265;
+
+}
+
+
+
+p{
+
+color:#555;
+line-height:1.7;
+
+}
+
+
+
+button,select{
+
+width:100%;
+
+padding:15px;
+
+margin:8px 0;
+
+border-radius:25px;
+
+font-size:16px;
+
+}
+
+
+
+button{
+
+border:none;
+cursor:pointer;
+
+}
+
+
+
+.primary{
+
+background:#b83265;
+color:white;
+
+}
+
+
+
+.option{
+
+background:#fff0f5;
+border:2px solid #f4abc5;
+
+}
+
+
+
+.selected{
+
+background:#b83265;
+color:white;
+
+}
+
+
+
+.hidden{
+
+display:none;
+
+}
+
+
+
+
+#zonaNo{
+
+height:70px;
+position:relative;
+
+}
+
+
+
+#no{
+
+position:absolute;
+
+width:120px;
+
+background:#999;
+color:white;
+
+}
+
+
+
+.pista{
+
+background:#fff3f8;
+
+padding:12px;
+
+border-radius:20px;
+
+color:#b83265;
+
+font-style:italic;
+
+margin:15px 0;
+
+}
+
+
+
+
+.group{
+
+background:#fff8fb;
+
+padding:15px;
+
+border-radius:25px;
+
+margin:15px 0;
+
+}
+
+
+
+
+.foto-box{
+
+background:#fff0f6;
+
+padding:15px;
+
+border-radius:35px;
+
+animation:pulse 2s infinite alternate;
+
+}
+
+
+
+.foto{
+
+width:100%;
+
+border-radius:25px;
+
+}
+
+
+
+@keyframes pulse{
+
+from{
+transform:scale(1);
+}
+
+to{
+transform:scale(1.03);
+}
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="decor" style="left:10%">🌸</div>
+<div class="decor" style="left:80%">🍓</div>
+<div class="decor" style="left:45%">🌷</div>
+
+
+
+
+<div class="card" id="inicio">
+
+
+<h1>Hola Lau</h1>
+
+
+<p>
+
+Preparé algo diferente para ti.
+
+Quiero invitarte a un momento especial conmigo.
+
+</p>
+
+
+<h2>
+¿Quieres agendar nuestra cita?
+</h2>
+
+
+
+<button class="primary" onclick="aceptar()">
+Sí, quiero
+</button>
+
+
+<div id="zonaNo">
+
+<button id="no" onclick="rechazo()">
+No
+</button>
+
+</div>
+
+
+<p id="aviso"></p>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="card hidden" id="agenda">
+
+
+
+<div id="paso1">
+
+
+<h1>Primero...</h1>
+
+
+<p>
+
+Será el 20 de junio.
+
+No te preocupes por la hora,
+yo me encargo de llevarte a tu casa.
+
+</p>
+
+
+<div class="pista">
+
+Pista: quiero que esa noche sea diferente a cualquier otra.
+
+</div>
+
+
+
+<select id="hora">
+
+<option>7:00 PM</option>
+<option>7:30 PM</option>
+<option>8:00 PM</option>
+<option>8:30 PM</option>
+<option>9:00 PM</option>
+
+</select>
+
+
+<button class="primary" onclick="siguiente(1)">
+Continuar
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<div id="paso2" class="hidden">
+
+
+<h1>El lugar</h1>
+
+
+<div class="pista">
+
+Pista: quiero un lugar donde pueda verte feliz.
+
+</div>
+
+
+
+<button class="option" onclick="elegir(this,'lugar')">
+Cafetería bonita
+</button>
+
+
+<button class="option" onclick="elegir(this,'lugar')">
+Restaurante elegante
+</button>
+
+
+<button class="option" onclick="elegir(this,'lugar')">
+Cena bajo las estrellas
+</button>
+
+
+<button class="primary" onclick="siguiente(2)">
+Continuar
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div id="paso3" class="hidden">
+
+
+<h1>Nuestros outfits</h1>
+
+
+<div class="group">
+
+
+<h3>Tu outfit</h3>
+
+
+<button class="option" onclick="elegir(this,'ella')">
+Elegante
+</button>
+
+
+<button class="option" onclick="elegir(this,'ella')">
+Algo que te haga sentir hermosa
+</button>
+
+
+</div>
+
+
+
+
+<div class="group">
+
+
+<h3>Mi outfit</h3>
+
+
+<button class="option" onclick="elegir(this,'yo')">
+Formal
+</button>
+
+
+<button class="option" onclick="elegir(this,'yo')">
+Elegante casual
+</button>
+
+
+</div>
+
+
+
+<div class="pista">
+
+Pista: quiero recordar esa noche contigo.
+
+</div>
+
+
+
+<button class="primary" onclick="siguiente(3)">
+Continuar
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div id="paso4" class="hidden">
+
+
+<h1>El último detalle</h1>
+
+
+<div class="pista">
+
+Pista: algo dulce antes de una sorpresa que significa mucho.
+
+</div>
+
+
+
+<button class="option" onclick="elegir(this,'postre')">
+Fresas con chocolate
+</button>
+
+
+<button class="option" onclick="elegir(this,'postre')">
+Cheesecake
+</button>
+
+
+<button class="option" onclick="elegir(this,'postre')">
+Pastel
+</button>
+
+
+
+<button class="primary" onclick="terminar()">
+Confirmar
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="card hidden" id="final">
+
+
+<h1>Todo listo</h1>
+
+
+<div id="resumen"></div>
+
+
+
+<div class="foto-box">
+
+<img src="foto.jpeg" class="foto">
+
+</div>
+
+
+
+<p>
+
+
+Lau, estos 4 meses han sido demasiado especiales.
+
+Me encanta la persona que eres,
+la forma en la que haces que los momentos simples se sientan diferentes.
+
+Estoy seguro de que eres alguien con quien quiero seguir construyendo recuerdos.
+
+Por eso quería preparar algo que represente una promesa,
+algo que nos recuerde este momento.
+
+Te amo.
+
+
+</p>
+
+
+<button class="primary" onclick="enviar()">
+
+Confirmar definitivamente
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<script>
+
+
+emailjs.init("v4hxMroE0klEeI5Xo");
+
+
+
+let datos={};
+
+let intentos=0;
+
+
+
+function aceptar(){
+
+inicio.classList.add("hidden");
+
+agenda.classList.remove("hidden");
+
+}
+
+
+
+function rechazo(){
+
+
+intentos++;
+
+
+aviso.innerHTML=
+
+[
+"¿Segura? Este momento significa mucho para mí.",
+"Estoy preparando algo muy especial.",
+"Creo que ese botón no quiere que te vayas."
+]
+
+[Math.min(intentos-1,2)];
+
+
+
+let boton=document.getElementById("no");
+
+
+boton.style.left=Math.random()*200+"px";
+
+
+boton.style.top=Math.random()*30+"px";
+
+
+boton.style.transform=
+`scale(${1-intentos*.15})`;
+
+}
+
+
+
+function siguiente(n){
+
+document.getElementById("paso"+n)
+.classList.add("hidden");
+
+
+document.getElementById("paso"+(n+1))
+.classList.remove("hidden");
+
+}
+
+
+
+
+function elegir(btn,tipo){
+
+
+document.querySelectorAll(".option")
+.forEach(x=>x.classList.remove("selected"));
+
+
+btn.classList.add("selected");
+
+
+datos[tipo]=btn.innerText;
+
+
+}
+
+
+
+
+function terminar(){
+
+
+datos.hora=document.getElementById("hora").value;
+
+
+agenda.classList.add("hidden");
+
+final.classList.remove("hidden");
+
+
+
+resumen.innerHTML=
+
+`
+
+<p>
+
+20 de junio<br><br>
+
+Hora: ${datos.hora}<br>
+
+Lugar: ${datos.lugar}<br>
+
+Tu outfit: ${datos.ella}<br>
+
+Mi outfit: ${datos.yo}<br>
+
+Postre: ${datos.postre}
+
+</p>
+
+`;
+
+}
+
+
+
+
+function enviar(){
+
+
+emailjs.send(
+
+"service_faym344",
+
+"template_fcrqm0a",
+
+{
+
+fecha:"20 de junio",
+
+hora:datos.hora,
+
+lugar:datos.lugar,
+
+ella:datos.ella,
+
+yo:datos.yo,
+
+postre:datos.postre
+
+}
+
+)
+
+.then(()=>{
+
+
+document.getElementById("final").innerHTML=
+
+`
+
+<h1>Confirmado</h1>
+
+
+<div class="foto-box">
+
+<img src="foto.jpg" class="foto">
+
+</div>
+
+
+<p>
+
+Listo Lau.
+
+Ya recibí todos los detalles.
+
+Ahora me toca preparar todo para nuestra noche especial.
+
+Gracias por elegir vivir este momento conmigo.
+
+Te amo.
+
+</p>
+
+
+<h2>
+20 de junio
+</h2>
+
+`;
+
+
+})
+
+.catch(()=>{
+
+alert("Hubo un problema enviando la confirmación");
+
+});
+
+
+}
+
+
+</script>
+
+
+</body>
+</html>
